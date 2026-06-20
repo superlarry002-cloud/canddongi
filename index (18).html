@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activo Finanzas Educativa | Educación Financiera Personal desde Cero</title>
+<meta name="description" content="Blog educativo independiente sobre finanzas personales desde cero. Aprende a activar tu dinero, ahorrar, presupuestar y crecer financieramente en Venezuela.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --azul:       #1A3A6B;
+  --azul-mid:   #2456A4;
+  --azul-light: #EBF1FB;
+  --azul-pale:  #F5F8FD;
+  --oro:        #C8920A;
+  --oro-soft:   #FDF6E3;
+  --white:      #FFFFFF;
+  --paper:      #F9FAFB;
+  --line:       #E4E8F0;
+  --muted:      #64748B;
+  --text:       #0F1F3D;
+  --f:          'Sora', system-ui, sans-serif;
+  --fs:         'Playfair Display', Georgia, serif;
+  --r:          10px;
+  --sh:         0 2px 16px rgba(26,58,107,0.08);
+  --sh-md:      0 8px 32px rgba(26,58,107,0.14);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f);background:var(--white);color:var(--text);font-size:16px;line-height:1.65}
+
+/* NAV */
+nav{background:var(--azul);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(26,58,107,0.2)}
+.nav-in{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 24px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{width:38px;height:38px;background:var(--oro);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:800;font-size:1rem;flex-shrink:0;font-family:var(--f)}
+.logo-txt{}
+.logo-name{font-weight:700;font-size:0.9rem;color:var(--white);line-height:1.2;display:block}
+.logo-tag{font-size:0.58rem;font-weight:400;color:rgba(255,255,255,0.55);letter-spacing:0.08em;text-transform:uppercase;display:block;margin-top:1px}
+.nav-links{display:flex;gap:2px;list-style:none}
+.nav-links a{font-size:0.76rem;font-weight:500;color:rgba(255,255,255,0.65);text-decoration:none;padding:6px 10px;border-radius:6px;transition:all 0.15s}
+.nav-links a:hover{color:var(--white);background:rgba(255,255,255,0.12)}
+.nav-s{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:6px 12px}
+.nav-s input{background:none;border:none;outline:none;font-family:var(--f);font-size:0.76rem;color:var(--white);width:130px}
+.nav-s input::placeholder{color:rgba(255,255,255,0.4)}
+.burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
+.burger span{display:block;width:20px;height:2px;background:var(--white);border-radius:2px}
+
+/* DISCLAIMER */
+.disc-top{background:var(--oro-soft);border-bottom:2px solid var(--oro);padding:12px 24px;text-align:center;font-size:0.8rem;color:#6B4A00;font-weight:600;line-height:1.7}
+
+/* HERO */
+.hero{background:var(--azul-pale);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero-bg{position:absolute;right:0;top:0;bottom:0;width:45%;background:var(--azul-light);clip-path:polygon(8% 0,100% 0,100% 100%,0 100%);pointer-events:none}
+.hero-in{max-width:1140px;margin:0 auto;padding:68px 24px 56px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:64px;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--azul);color:var(--white);font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:18px}
+.hero h1{font-family:var(--fs);font-size:clamp(2rem,4vw,3rem);line-height:1.12;color:var(--text);margin-bottom:16px}
+.hero h1 em{font-style:italic;color:var(--azul-mid)}
+.hero-sub{font-size:0.97rem;color:var(--muted);line-height:1.78;margin-bottom:26px;max-width:450px}
+.hero-activo{background:var(--azul);color:var(--white);border-radius:var(--r);padding:16px 20px;margin-bottom:24px}
+.hero-activo h3{font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--oro);margin-bottom:10px}
+.hero-activo ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.hero-activo li{font-size:0.82rem;color:rgba(255,255,255,0.8);display:flex;align-items:center;gap:8px}
+.hero-activo li::before{content:'→';color:var(--oro);font-weight:700;flex-shrink:0}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;background:var(--oro);color:var(--white);font-family:var(--f);font-weight:700;font-size:0.88rem;padding:13px 26px;border-radius:8px;text-decoration:none;transition:all 0.2s}
+.hero-cta:hover{background:#A87800;transform:translateY(-2px);box-shadow:0 6px 20px rgba(200,146,10,0.35)}
+.hero-right{display:flex;flex-direction:column;gap:10px}
+.activo-card{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r);padding:16px 18px;cursor:pointer;transition:all 0.2s;display:flex;align-items:flex-start;gap:14px}
+.activo-card:hover{border-color:var(--azul-mid);box-shadow:var(--sh);transform:translateX(4px)}
+.activo-n{width:34px;height:34px;background:var(--azul-light);color:var(--azul);font-weight:800;font-size:0.82rem;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.activo-txt strong{display:block;font-size:0.84rem;font-weight:700;color:var(--text);margin-bottom:2px}
+.activo-txt span{font-size:0.72rem;color:var(--muted)}
+
+/* STATS */
+.stats{background:var(--azul);padding:18px 24px}
+.stats-in{max-width:1140px;margin:0 auto;display:flex;gap:48px;justify-content:center;flex-wrap:wrap}
+.stat{text-align:center;color:var(--white)}
+.stat .n{font-family:var(--fs);font-size:1.8rem;line-height:1;color:var(--oro)}
+.stat .l{font-size:0.67rem;color:rgba(255,255,255,0.6);margin-top:3px;text-transform:uppercase;letter-spacing:0.08em}
+
+/* CATS */
+.cats{padding:52px 24px;background:var(--paper)}
+.cats-in{max-width:1140px;margin:0 auto}
+.s-eye{font-size:0.68rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--oro);margin-bottom:6px}
+.s-ttl{font-family:var(--fs);font-size:1.65rem;color:var(--text);margin-bottom:28px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.cat-card{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r);padding:20px 14px;cursor:pointer;transition:all 0.2s;text-align:center}
+.cat-card:hover{border-color:var(--azul-mid);box-shadow:var(--sh);transform:translateY(-2px)}
+.cat-card .ic{font-size:1.8rem;margin-bottom:8px;display:block}
+.cat-card h3{font-size:0.82rem;font-weight:700;color:var(--azul);margin-bottom:3px}
+.cat-card p{font-size:0.7rem;color:var(--muted)}
+
+/* ARTS */
+.arts{padding:52px 24px;background:var(--white)}
+.arts-in{max-width:1140px;margin:0 auto}
+.frow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:26px}
+.fb{font-size:0.74rem;font-weight:600;padding:5px 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--paper);color:var(--muted);cursor:pointer;transition:all 0.15s;font-family:var(--f)}
+.fb.on,.fb:hover{background:var(--azul);color:var(--white);border-color:var(--azul)}
+.art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(315px,1fr));gap:20px}
+.art-card{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all 0.2s}
+.art-card:hover{box-shadow:var(--sh-md);transform:translateY(-3px);border-color:var(--azul-light)}
+.art-thumb{height:110px;display:flex;align-items:center;justify-content:center;font-size:2.6rem}
+.art-body{padding:18px}
+.art-tag{font-size:0.63rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:3px 9px;border-radius:10px;margin-bottom:9px;display:inline-block}
+.art-card h3{font-size:0.94rem;font-weight:600;color:var(--text);margin-bottom:7px;line-height:1.35;font-family:var(--fs)}
+.art-card p{font-size:0.79rem;color:var(--muted);line-height:1.6}
+.art-read{font-size:0.73rem;font-weight:700;color:var(--azul-mid);margin-top:11px;display:inline-flex;align-items:center;gap:4px}
+
+.tg-a{background:#EBF1FB;color:#1A3A6B}
+.tg-b{background:#FDF6E3;color:#6B4A00}
+.tg-c{background:#F0FDF4;color:#166534}
+.tg-d{background:#FDF4FF;color:#6B21A8}
+.tg-e{background:#FFF1F2;color:#BE123C}
+.tg-f{background:#EFF6FF;color:#1D4ED8}
+
+/* READER */
+#reader{display:none;position:fixed;inset:0;z-index:200;background:var(--white);overflow-y:auto}
+.rdr-nav{background:var(--azul);padding:14px 24px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:201}
+.back{background:none;border:none;cursor:pointer;font-family:var(--f);font-size:0.85rem;font-weight:700;color:var(--white);display:flex;align-items:center;gap:6px}
+.back:hover{color:var(--oro)}
+.rdr-wrap{max-width:720px;margin:0 auto;padding:52px 24px 100px}
+.rdr-disc{background:var(--oro-soft);border:1px solid var(--oro);border-radius:8px;padding:12px 16px;font-size:0.78rem;color:#6B4A00;margin-bottom:24px;line-height:1.6}
+.rdr-tag{font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:10px;margin-bottom:16px;display:inline-block}
+.rdr-wrap h1{font-family:var(--fs);font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;color:var(--text);margin-bottom:14px}
+.r-meta{font-size:0.76rem;color:var(--muted);padding-bottom:18px;margin-bottom:28px;border-bottom:3px solid var(--azul-light)}
+.rb h2{font-family:var(--fs);font-size:1.3rem;color:var(--azul);margin:34px 0 11px;padding-bottom:6px;border-bottom:2px solid var(--azul-light)}
+.rb h3{font-size:1rem;font-weight:700;color:var(--text);margin:20px 0 7px}
+.rb p{color:var(--muted);margin-bottom:15px;line-height:1.82;font-size:0.97rem}
+.rb ul,.rb ol{padding-left:22px;margin-bottom:15px}
+.rb li{color:var(--muted);margin-bottom:7px;line-height:1.7;font-size:0.97rem}
+.rb strong{color:var(--text)}
+.tip{background:var(--azul-pale);border-left:4px solid var(--azul-mid);padding:14px 18px;border-radius:0 8px 8px 0;margin:22px 0}
+.tip p{margin:0;color:var(--azul);font-size:0.91rem}
+.warn{background:var(--oro-soft);border-left:4px solid var(--oro);padding:14px 18px;border-radius:0 8px 8px 0;margin:22px 0}
+.warn p{margin:0;color:#6B4A00;font-size:0.91rem}
+.adslot{border:1px dashed var(--line);border-radius:8px;padding:12px;text-align:center;color:var(--muted);font-size:0.68rem;margin:26px 0}
+.rel-blk{margin-top:48px;padding-top:26px;border-top:1px solid var(--line)}
+.rel-blk h4{font-size:0.72rem;font-weight:700;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px}
+.rel-links{display:flex;flex-wrap:wrap;gap:8px}
+.rel-lnk{background:var(--azul-pale);border:1px solid var(--azul-light);border-radius:8px;padding:7px 13px;font-size:0.8rem;color:var(--azul);text-decoration:none;font-weight:600}
+.rel-lnk:hover{background:var(--azul-light)}
+
+/* PAGES */
+#page{display:none;position:fixed;inset:0;z-index:200;background:var(--paper);overflow-y:auto}
+.page-nav{background:var(--azul);padding:14px 24px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:201}
+.page-wrap{max-width:760px;margin:0 auto;padding:52px 24px 100px}
+.page-wrap h1{font-family:var(--fs);font-size:2rem;color:var(--text);margin-bottom:8px}
+.page-wrap h2{font-family:var(--fs);font-size:1.3rem;color:var(--azul);margin:28px 0 10px}
+.page-wrap p{color:var(--muted);font-size:0.93rem;line-height:1.8;margin-bottom:12px}
+.page-wrap ul{padding-left:20px;margin-bottom:12px}
+.page-wrap li{color:var(--muted);font-size:0.93rem;line-height:1.75;margin-bottom:6px}
+.page-wrap a{color:var(--azul-mid)}
+.page-disc{background:var(--oro-soft);border:1.5px solid var(--oro);border-radius:10px;padding:16px 20px;font-size:0.85rem;color:#6B4A00;margin:20px 0;line-height:1.7}
+
+/* COOKIE */
+#ck{position:fixed;bottom:0;left:0;right:0;z-index:999;background:var(--text);color:rgba(255,255,255,0.8);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:3px solid var(--azul-mid)}
+#ck p{font-size:0.8rem;max-width:640px}
+#ck a{color:#93C5FD}
+.ck-btns{display:flex;gap:8px;flex-shrink:0}
+.ck-ok{background:var(--azul-mid);color:var(--white);border:none;font-family:var(--f);font-weight:700;font-size:0.8rem;padding:8px 18px;border-radius:7px;cursor:pointer}
+.ck-no{background:none;color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.2);font-family:var(--f);font-size:0.8rem;padding:8px 18px;border-radius:7px;cursor:pointer}
+
+/* FOOTER */
+footer{background:var(--azul);color:rgba(255,255,255,0.55);padding:48px 24px 24px}
+.foot-disc{max-width:1140px;margin:0 auto 28px;background:rgba(200,146,10,0.12);border:1px solid rgba(200,146,10,0.3);border-radius:10px;padding:14px 18px;font-size:0.78rem;color:rgba(255,255,255,0.7);line-height:1.65}
+.foot-in{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px;margin-bottom:32px}
+.foot-brand{font-family:var(--fs);font-size:1rem;color:var(--white);margin-bottom:4px;display:block}
+.foot-sub{font-size:0.62rem;color:rgba(255,255,255,0.35);margin-bottom:10px;display:block;letter-spacing:0.08em;text-transform:uppercase}
+.foot-desc{font-size:0.79rem;line-height:1.65}
+.foot-col h5{color:rgba(255,255,255,0.85);font-size:0.74rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px}
+.foot-col ul{list-style:none}
+.foot-col li{margin-bottom:8px}
+.foot-col a{color:rgba(255,255,255,0.4);text-decoration:none;font-size:0.78rem;transition:color 0.15s;cursor:pointer}
+.foot-col a:hover{color:var(--oro)}
+.foot-bot{max-width:1140px;margin:0 auto;border-top:1px solid rgba(255,255,255,0.08);padding-top:18px;font-size:0.73rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media(max-width:1000px){.foot-in{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){
+  .hero-in{grid-template-columns:1fr;gap:32px}
+  .hero-bg{display:none}
+  .hero-right{display:none}
+  .nav-links,.nav-s{display:none}
+  .burger{display:flex}
+}
+@media(max-width:480px){.foot-in{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- COOKIE -->
+<div id="ck">
+  <p>Usamos cookies propias y de terceros (Google AdSense/Analytics). Lee nuestra <a href="#" onclick="showPage('privacidad');return false;">Privacidad</a> y <a href="#" onclick="showPage('cookies');return false;">Cookies</a>.</p>
+  <div class="ck-btns">
+    <button class="ck-ok" onclick="okCk()">Aceptar</button>
+    <button class="ck-no" onclick="noCk()">Solo necesarias</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#" onclick="goHome();return false;">
+      <div class="logo-mark">AF</div>
+      <div class="logo-txt">
+        <span class="logo-name">Activo Finanzas Educativa</span>
+        <span class="logo-tag">Blog independiente · Educación financiera</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="goHome();return false;">Inicio</a></li>
+      <li><a href="#" onclick="fcat('activo');return false;">Activo Diario</a></li>
+      <li><a href="#" onclick="fcat('ahorro');return false;">Ahorro</a></li>
+      <li><a href="#" onclick="fcat('presupuesto');return false;">Presupuesto</a></li>
+      <li><a href="#" onclick="fcat('deudas');return false;">Deudas</a></li>
+      <li><a href="#" onclick="fcat('inversion');return false;">Inversión</a></li>
+      <li><a href="#" onclick="showPage('sobre');return false;">Nosotros</a></li>
+      <li><a href="#" onclick="showPage('contacto');return false;">Contacto</a></li>
+    </ul>
+    <div class="nav-s">
+      <span style="color:rgba(255,255,255,0.4);font-size:0.9rem">⌕</span>
+      <input type="search" placeholder="Buscar artículos..." oninput="doSearch(this.value)">
+    </div>
+    <button class="burger" onclick="togNav()" aria-label="Menú"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- DISCLAIMER -->
+<div class="disc-top">
+  ⚠️ <strong>Aviso importante:</strong> Activo Finanzas Educativa es un blog editorial independiente con fines exclusivamente educativos. <strong>No es un banco, no presta servicios financieros y no tiene afiliación oficial con ninguna entidad financiera, empresa ni organización gubernamental.</strong> La palabra "activo" se usa en su sentido financiero educativo, no como referencia a ninguna marca o entidad específica.
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-in">
+      <div>
+        <div class="hero-badge">📊 Blog independiente · Educación financiera</div>
+        <h1>Activa tus finanzas<br>personales <em>desde cero.</em></h1>
+        <p class="hero-sub">Guías educativas sobre cómo manejar el dinero de forma activa e inteligente. Aprende a ahorrar, presupuestar, salir de deudas y construir una vida financiera más sólida en Venezuela.</p>
+        <div class="hero-activo">
+          <h3>¿Qué significa tener finanzas activas?</h3>
+          <ul>
+            <li>Conocer tu situación financiera real</li>
+            <li>Tomar decisiones de dinero con información</li>
+            <li>Activar el ahorro como hábito constante</li>
+            <li>Gestionar deudas de forma inteligente</li>
+            <li>Construir activos financieros paso a paso</li>
+          </ul>
+        </div>
+        <a class="hero-cta" href="#articulos" onclick="document.getElementById('articulos').scrollIntoView({behavior:'smooth'});return false;">Ver todas las guías ↓</a>
+      </div>
+      <div class="hero-right">
+        <div class="activo-card" onclick="fcat('activo')">
+          <div class="activo-n">01</div>
+          <div class="activo-txt"><strong>Activo tu conocimiento</strong><span>Conceptos financieros básicos explicados</span></div>
+        </div>
+        <div class="activo-card" onclick="fcat('ahorro')">
+          <div class="activo-n">02</div>
+          <div class="activo-txt"><strong>Activo el ahorro</strong><span>Métodos para ahorrar con cualquier sueldo</span></div>
+        </div>
+        <div class="activo-card" onclick="fcat('presupuesto')">
+          <div class="activo-n">03</div>
+          <div class="activo-txt"><strong>Activo mi presupuesto</strong><span>Control de gastos e ingresos mensual</span></div>
+        </div>
+        <div class="activo-card" onclick="fcat('deudas')">
+          <div class="activo-n">04</div>
+          <div class="activo-txt"><strong>Activo la salida de deudas</strong><span>Estrategias para liberarte de las deudas</span></div>
+        </div>
+        <div class="activo-card" onclick="fcat('inversion')">
+          <div class="activo-n">05</div>
+          <div class="activo-txt"><strong>Activo mis inversiones</strong><span>Primeros pasos para hacer crecer tu dinero</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stats-in">
+      <div class="stat"><div class="n">10</div><div class="l">Guías educativas</div></div>
+      <div class="stat"><div class="n">5</div><div class="l">Categorías activas</div></div>
+      <div class="stat"><div class="n">100%</div><div class="l">Independiente</div></div>
+      <div class="stat"><div class="n">Venezuela</div><div class="l">Contexto local</div></div>
+    </div>
+  </div>
+
+  <section class="cats">
+    <div class="cats-in">
+      <div class="s-eye">Activa tu aprendizaje</div>
+      <div class="s-ttl">¿Qué área de tus finanzas quieres activar?</div>
+      <div class="cat-grid">
+        <div class="cat-card" onclick="fcat('activo')"><span class="ic">⚡</span><h3>Activo Diario</h3><p>Finanzas básicas activadas</p></div>
+        <div class="cat-card" onclick="fcat('ahorro')"><span class="ic">🐷</span><h3>Ahorro Activo</h3><p>Métodos y estrategias reales</p></div>
+        <div class="cat-card" onclick="fcat('presupuesto')"><span class="ic">📊</span><h3>Presupuesto Activo</h3><p>Control de gastos mensual</p></div>
+        <div class="cat-card" onclick="fcat('deudas')"><span class="ic">🔓</span><h3>Salida de Deudas</h3><p>Estrategias para liberarte</p></div>
+        <div class="cat-card" onclick="fcat('inversion')"><span class="ic">📈</span><h3>Inversión Activa</h3><p>Primeros pasos financieros</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="arts" id="articulos">
+    <div class="arts-in">
+      <div class="s-eye">Artículos del blog</div>
+      <div class="s-ttl" style="margin-bottom:18px">Activa tu educación financiera</div>
+      <div class="frow" id="frow"></div>
+      <div class="art-grid" id="grid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- READER -->
+<div id="reader">
+  <div class="rdr-nav">
+    <button class="back" onclick="closeReader()">← Volver al blog</button>
+    <span id="rcrumb" style="font-size:0.77rem;color:rgba(255,255,255,0.6)"></span>
+  </div>
+  <div class="rdr-wrap" id="rcontent"></div>
+</div>
+
+<!-- PAGES -->
+<div id="page">
+  <div class="page-nav">
+    <button class="back" onclick="closePage()">← Volver al blog</button>
+    <span id="page-title" style="font-size:0.77rem;color:rgba(255,255,255,0.6)"></span>
+  </div>
+  <div class="page-wrap" id="page-content"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-disc">
+    ⚠️ <strong>Aviso legal:</strong> Activo Finanzas Educativa (activofinanzaseducativa.blog) es un blog editorial independiente operado por Guillermo Leon Florez Gonzalez. Este sitio no tiene afiliación, vínculo comercial ni representación oficial con ningún banco, entidad financiera, empresa ni organización gubernamental. La palabra "activo" se usa en su sentido financiero educativo. Todo el contenido es exclusivamente informativo y educativo. No prestamos servicios financieros ni captamos datos bancarios. Contacto: <a href="mailto:activofinanzaseducativa@gmail.com" style="color:var(--oro)">activofinanzaseducativa@gmail.com</a>
+  </div>
+  <div class="foot-in">
+    <div>
+      <span class="foot-brand">Activo Finanzas Educativa</span>
+      <span class="foot-sub">Blog independiente · Educación financiera</span>
+      <p class="foot-desc">Blog educativo independiente sobre finanzas personales para venezolanos. Activa tu conocimiento financiero desde cero.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Categorías</h5>
+      <ul>
+        <li><a href="#" onclick="fcat('activo');return false;">Activo Diario</a></li>
+        <li><a href="#" onclick="fcat('ahorro');return false;">Ahorro Activo</a></li>
+        <li><a href="#" onclick="fcat('presupuesto');return false;">Presupuesto Activo</a></li>
+        <li><a href="#" onclick="fcat('deudas');return false;">Salida de Deudas</a></li>
+        <li><a href="#" onclick="fcat('inversion');return false;">Inversión Activa</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>El blog</h5>
+      <ul>
+        <li><a href="#" onclick="showPage('sobre');return false;">Sobre nosotros</a></li>
+        <li><a href="#" onclick="showPage('contacto');return false;">Contacto</a></li>
+        <li><a href="#" onclick="showPage('editorial');return false;">Política editorial</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Legal</h5>
+      <ul>
+        <li><a href="#" onclick="showPage('privacidad');return false;">Política de privacidad</a></li>
+        <li><a href="#" onclick="showPage('cookies');return false;">Política de cookies</a></li>
+        <li><a href="#" onclick="showPage('legal');return false;">Aviso legal</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2025 Activo Finanzas Educativa · activofinanzaseducativa.blog · Guillermo Leon Florez Gonzalez</span>
+    <span>Blog educativo independiente — sin afiliación institucional.</span>
+  </div>
+</footer>
+
+<script>
+const DISC = '<div class="rdr-disc">📋 <strong>Aviso:</strong> Activo Finanzas Educativa es un blog educativo independiente. No tiene afiliación con ninguna entidad financiera. La palabra "activo" se usa en su sentido financiero educativo. Contenido exclusivamente informativo.</div>';
+
+const ARTS = [
+  {id:1,cat:'activo',label:'Activo Diario',cls:'tg-a',icon:'⚡',bg:'#EBF1FB',
+   title:'Activa tu vida financiera: los conceptos básicos que todo venezolano debe conocer',
+   summary:'Activar tus finanzas empieza por entender el lenguaje del dinero. Estos son los conceptos financieros fundamentales explicados de forma clara y práctica.',
+   rel:[2,3,5],
+   body:`${DISC}<span class="rdr-tag tg-a">Activo Diario</span>
+<h1>Activa tu vida financiera: los conceptos básicos que todo venezolano debe conocer</h1>
+<p class="r-meta">Por Guillermo Leon Florez Gonzalez · Activo Finanzas Educativa · 8 min</p>
+<div class="rb">
+<p>Tener finanzas activas significa tomar el control de tu situación económica de forma consciente e informada. Pero para controlar algo, primero hay que entenderlo. Este artículo te presenta los conceptos financieros fundamentales que necesitas conocer para activar tu educación financiera personal.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>¿Qué es un activo financiero?</h2>
+<p>En finanzas personales, un activo es todo aquello que pone dinero en tu bolsillo. Una cuenta de ahorro que genera intereses es un activo. Un negocio que produce ganancias es un activo. Las inversiones que generan rendimientos son activos. Comprender qué es un activo y qué no lo es es el primer paso para tomar decisiones financieras más inteligentes.</p>
+<h2>¿Qué es un pasivo?</h2>
+<p>Un pasivo es todo lo que saca dinero de tu bolsillo de forma recurrente. Una deuda con intereses es un pasivo. Una suscripción que no usas es un pasivo. El objetivo de las finanzas activas es aumentar los activos y reducir los pasivos de forma constante y deliberada.</p>
+<div class="tip"><p>💡 <strong>Principio de finanzas activas:</strong> cada decisión financiera que tomas debería responder a la pregunta: ¿esto aumenta mis activos o mis pasivos? Esa pregunta simple, aplicada consistentemente, transforma la relación con el dinero.</p></div>
+<h2>Ingresos activos vs ingresos pasivos</h2>
+<p>El ingreso activo es el que recibes a cambio de tu tiempo: tu sueldo o los ingresos de tu negocio. El ingreso pasivo es el que recibes sin intercambiar tiempo directamente: intereses de ahorro, rendimientos de inversiones, alquiler de bienes. Las finanzas activas buscan construir gradualmente fuentes de ingreso pasivo que complementen el ingreso activo.</p>
+<h2>Flujo de caja personal</h2>
+<p>El flujo de caja personal es la diferencia entre lo que entra y lo que sale de tu economía cada mes. Si entra más de lo que sale, tienes flujo positivo y capacidad de ahorro. Si sale más de lo que entra, tienes flujo negativo y te estás endeudando. Conocer tu flujo de caja real es el diagnóstico más importante de tu salud financiera.</p>
+<h2>El valor del tiempo en las finanzas</h2>
+<p>El tiempo es el activo financiero más valioso que tienes. Un hábito de ahorro iniciado hoy produce resultados exponencialmente mayores que el mismo hábito iniciado en cinco años. Las finanzas activas se basan en actuar hoy, con lo que tienes hoy, en lugar de esperar condiciones perfectas que pueden no llegar nunca.</p>
+<h2>Conclusión</h2>
+<p>Activar tus finanzas personales empieza por dominar el lenguaje básico del dinero. Entender la diferencia entre activos y pasivos, conocer tu flujo de caja real y comenzar a construir hábitos financieros hoy son los primeros pasos de un camino que puede transformar completamente tu situación económica.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:2,cat:'ahorro',label:'Ahorro Activo',cls:'tg-b',icon:'🐷',bg:'#FDF6E3',
+   title:'Ahorro activo: cómo ahorrar de verdad con cualquier nivel de ingreso',
+   summary:'El ahorro no es lo que sobra al final del mes. Es una decisión activa que se toma el primer día del mes. Aprende a activar el hábito del ahorro real.',
+   rel:[1,3,6],
+   body:`${DISC}<span class="rdr-tag tg-b">Ahorro Activo</span>
+<h1>Ahorro activo: cómo ahorrar de verdad con cualquier nivel de ingreso</h1>
+<p class="r-meta">Por Guillermo Leon Florez Gonzalez · Activo Finanzas Educativa · 8 min</p>
+<div class="rb">
+<p>La mayoría de las personas intenta ahorrar lo que sobra al final del mes. El problema es que casi nunca sobra nada. El ahorro activo invierte ese orden: primero ahorras, luego vives con lo que queda. Ese cambio de orden, simple en concepto pero transformador en práctica, es la base de cualquier plan de ahorro exitoso.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>Por qué el ahorro pasivo no funciona</h2>
+<p>Esperar que sobre dinero para ahorrar es una estrategia pasiva condenada al fracaso. Los gastos siempre tienden a expandirse hasta ocupar todo el ingreso disponible. Sin una decisión activa de separar el ahorro antes de gastar, el dinero simplemente desaparece en pequeños gastos cotidianos que suman más de lo que parece.</p>
+<h2>El ahorro activo: pájaro a ti mismo primero</h2>
+<p>El principio fundamental del ahorro activo es simple: el día que cobras, lo primero que haces es transferir una cantidad fija a tu cuenta de ahorro. No lo que sobra. Una cantidad definida de antemano. Ese dinero ya no existe para gastos cotidianos. Luego vives con lo que queda.</p>
+<div class="tip"><p>💡 <strong>Activa el ahorro automático:</strong> configura una transferencia automática desde tu cuenta principal a tu cuenta de ahorro para el mismo día en que recibes tu ingreso. Lo que no ves, no lo gastas. La automatización elimina la fricción y la tentación.</p></div>
+<h2>¿Cuánto ahorrar? La regla del ahorro activo</h2>
+<p>El porcentaje ideal de ahorro varía según la situación personal, pero como punto de partida: apunta al 10% de tu ingreso neto. Si eso es imposible con tus gastos actuales, empieza con el 5% o incluso el 1%. El monto importa menos que el hábito. Un ahorro pequeño pero consistente supera siempre a un ahorro grande pero esporádico.</p>
+<h2>Las tres metas del ahorro activo</h2>
+<p><strong>Meta 1 — Fondo de emergencia activo:</strong> acumular entre 2 y 3 meses de gastos básicos en una cuenta separada. Este fondo te protege ante imprevistos sin necesidad de endeudarte.</p>
+<p><strong>Meta 2 — Ahorro con propósito:</strong> una vez activo el fondo de emergencia, ahorrar con una meta específica: un bien, un viaje, educación, inversión inicial.</p>
+<p><strong>Meta 3 — Inversión activa:</strong> cuando el ahorro crece, destinarlo a instrumentos que generen rendimientos y activen el crecimiento del dinero.</p>
+<h2>Conclusión</h2>
+<p>El ahorro activo no es un sacrificio: es una decisión de prioridad. Cuando decides activamente que tu futuro financiero es más importante que el consumo inmediato, el ahorro deja de ser un esfuerzo y se convierte en un hábito natural. Activa ese hábito hoy, con el monto que sea.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:3,cat:'presupuesto',label:'Presupuesto Activo',cls:'tg-c',icon:'📊',bg:'#F0FDF4',
+   title:'Presupuesto activo mensual: cómo organizar tus gastos e ingresos en Venezuela',
+   summary:'Un presupuesto activo no es una restricción: es un plan. Aprende a construir el tuyo paso a paso y a mantenerlo funcionando mes a mes.',
+   rel:[1,2,7],
+   body:`${DISC}<span class="rdr-tag tg-c">Presupuesto Activo</span>
+<h1>Presupuesto activo mensual: cómo organizar tus gastos e ingresos en Venezuela</h1>
+<p class="r-meta">Por Guillermo Leon Florez Gonzalez · Activo Finanzas Educativa · 9 min</p>
+<div class="rb">
+<p>Un presupuesto activo no es una lista de restricciones. Es un plan deliberado para decidir de antemano qué harás con tu dinero en lugar de descubrir después dónde fue. En el contexto económico venezolano, donde los precios y la disponibilidad pueden cambiar rápidamente, tener un presupuesto activo y flexible es más importante que en cualquier otro contexto.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>Paso 1: Conoce tus ingresos reales</h2>
+<p>El punto de partida de todo presupuesto activo es conocer exactamente cuánto dinero entra cada mes. No el bruto: el neto real que llega a tu cuenta o a tu bolsillo después de todas las deducciones. Si tus ingresos varían, usa el promedio de los últimos tres meses y trabaja con el número más bajo para ser conservador.</p>
+<h2>Paso 2: Lista todos tus gastos fijos</h2>
+<p>Los gastos fijos son los que ocurren todos los meses por el mismo monto: alquiler, servicios, cuotas de deudas, suscripciones. Súmalos todos. Ese total es tu piso mensual ineludible, el mínimo que gastas aunque no hagas nada especial.</p>
+<h2>Paso 3: Estima tus gastos variables</h2>
+<p>Los gastos variables cambian cada mes: comida, transporte, ropa, entretenimiento, salud. Para estimarlos de forma activa y honesta, revisa los movimientos de tu cuenta bancaria de los últimos dos meses y calcula el promedio real de cada categoría. No lo que crees que gastas: lo que realmente gastas.</p>
+<div class="tip"><p>💡 <strong>El método del presupuesto activo base cero:</strong> asigna cada bolívar o dólar de ingreso a una categoría específica antes de que llegue el mes. Ingresos - Gastos fijos - Gastos variables - Ahorro = 0. Cada peso tiene un destino activo asignado.</p></div>
+<h2>Paso 4: Activa el control mensual</h2>
+<p>Un presupuesto inactivo que solo se hace una vez no sirve. El presupuesto activo se revisa al inicio de cada mes para planificarlo y al final de cada mes para evaluarlo. Esa revisión mensual de 20 minutos es lo que convierte el presupuesto de un ejercicio académico en una herramienta real de control financiero.</p>
+<h2>Conclusión</h2>
+<p>Activar tu presupuesto mensual es tomar el control activo de tu dinero en lugar de ser un espectador pasivo de hacia dónde va. Es la diferencia entre llegar a fin de mes con tranquilidad o con angustia. Actívalo este mes, con la información que tienes, y ajústalo el mes siguiente.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:4,cat:'deudas',label:'Salida de Deudas',cls:'tg-d',icon:'🔓',bg:'#FDF4FF',
+   title:'Cómo activar tu plan de salida de deudas paso a paso',
+   summary:'Las deudas son el mayor obstáculo para activar tu libertad financiera. Aprende las dos estrategias más efectivas para eliminarlas y cuál te conviene más.',
+   rel:[3,2,8],
+   body:`${DISC}<span class="rdr-tag tg-d">Salida de Deudas</span>
+<h1>Cómo activar tu plan de salida de deudas paso a paso</h1>
+<p class="r-meta">Por Guillermo Leon Florez Gonzalez · Activo Finanzas Educativa · 8 min</p>
+<div class="rb">
+<p>Las deudas son pasivos activos que drenan tu flujo de caja cada mes y bloquean tu capacidad de ahorrar e invertir. Activar un plan de salida de deudas no significa pagar más de lo mínimo en todo: significa ser estratégico sobre qué pagas primero para reducir el costo total de la deuda y liberarte más rápido.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>Primero: activa el diagnóstico de tus deudas</h2>
+<p>Antes de diseñar el plan, lista todas tus deudas con: monto total pendiente, tasa de interés mensual o anual, cuota mínima mensual y plazo restante. Ese inventario completo es el punto de partida de cualquier estrategia de salida activa de deudas. Sin ese diagnóstico, no puedes priorizar correctamente.</p>
+<h2>Estrategia 1: El método activo de avalancha</h2>
+<p>Paga el mínimo en todas las deudas excepto en la que tiene la tasa de interés más alta. A esa le destinas todo el dinero extra disponible. Cuando la eliminas, el dinero que pagabas en esa deuda se redirige a la siguiente más cara. Este método activa el ahorro máximo en intereses a largo plazo.</p>
+<h2>Estrategia 2: El método activo de bola de nieve</h2>
+<p>Paga el mínimo en todas las deudas excepto en la de menor monto total. A esa le destinas todo el extra disponible. Cuando la eliminas, ese pago se redirige a la siguiente más pequeña. Este método activa la motivación psicológica: cada deuda eliminada genera impulso para continuar.</p>
+<div class="tip"><p>💡 <strong>¿Cuál método activar?</strong> Si necesitas motivación para mantener el plan, activa la bola de nieve. Si tienes disciplina financiera sólida y quieres pagar menos intereses, activa la avalancha. Ambos funcionan: lo importante es activar uno y mantenerlo.</p></div>
+<h2>Lo que no debes hacer mientras activas la salida de deudas</h2>
+<p>Generar deuda nueva mientras estás pagando la existente cancela el progreso. Si tienes deudas activas, evita usar crédito para gastos que puedes cubrir con ingreso actual. Cada bolívar nuevo de deuda es un paso hacia atrás en el plan de salida.</p>
+<h2>Conclusión</h2>
+<p>Activar un plan de salida de deudas requiere claridad sobre lo que debes, estrategia sobre el orden de pago y disciplina para mantener el plan mes a mes. Las dos estrategias presentadas son las más probadas y efectivas. Elige una, actívala y no la abandones hasta que la última deuda desaparezca.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:5,cat:'inversion',label:'Inversión Activa',cls:'tg-e',icon:'📈',bg:'#FFF1F2',
+   title:'Primeros pasos para activar tus inversiones desde cero en Venezuela',
+   summary:'Invertir no es solo para personas con mucho dinero. Aprende qué opciones existen para activar el crecimiento de tu dinero desde montos pequeños.',
+   rel:[1,2,9],
+   body:`${DISC}<span class="rdr-tag tg-e">Inversión Activa</span>
+<h1>Primeros pasos para activar tus inversiones desde cero en Venezuela</h1>
+<p class="r-meta">Por Guillermo Leon Florez Gonzalez · Activo Finanzas Educativa · 8 min</p>
+<div class="rb">
+<p>La inversión es el mecanismo que activa el crecimiento del dinero sin que tengas que intercambiar más tiempo. Sin embargo, muchos venezolanos creen que invertir requiere grandes cantidades de dinero o conocimientos especializados. Este artículo desmonta ese mito y te presenta los primeros pasos para activar tus inversiones desde donde estás.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>Antes de invertir: activa la base</h2>
+<p>Invertir sin una base financiera sólida es construir sobre arena. Antes de destinar dinero a inversiones, asegúrate de tener activos estos tres elementos: fondo de emergencia de al menos 2 meses de gastos, cero deudas de alto interés, y un presupuesto mensual que genera ahorro constante. Sin estos tres activos, cualquier dinero destinado a inversión es vulnerable.</p>
+<h2>Qué significa invertir: activos que generan rendimiento</h2>
+<p>Invertir es destinar dinero a algo que tiene el potencial de generar más dinero con el tiempo. Los instrumentos de inversión más básicos disponibles para cualquier venezolano incluyen cuentas de ahorro en moneda extranjera que generan intereses, instrumentos del mercado de capitales venezolano, y criptomonedas para quienes comprenden el riesgo asociado.</p>
+<div class="warn"><p>⚠️ <strong>Aviso educativo importante:</strong> Este artículo es informativo y educativo. No constituye asesoramiento de inversión. Toda inversión conlleva riesgos, incluyendo la posible pérdida del capital. Antes de invertir, consulta con un asesor financiero certificado.</p></div>
+<h2>El riesgo como parte activa de toda inversión</h2>
+<p>No existe inversión sin riesgo. A mayor rendimiento potencial, mayor riesgo. La regla básica de la inversión activa es nunca invertir dinero que no puedes permitirte perder y nunca destinar a inversiones el dinero del fondo de emergencia. El apetito de riesgo personal debe guiar las decisiones de inversión.</p>
+<h2>La inversión más activa y más rentable: tu propia educación</h2>
+<p>Para cualquier persona en las etapas iniciales de su vida financiera, la inversión con mayor retorno garantizado es la educación financiera propia. Cada concepto financiero que dominas activa mejores decisiones con el dinero que ya tienes, independientemente del monto. Este blog es parte de esa inversión.</p>
+<h2>Conclusión</h2>
+<p>Activar tus inversiones no requiere grandes montos ni conocimientos avanzados para empezar. Requiere una base financiera sólida, comprensión clara del riesgo y la disposición a aprender continuamente. Empieza pequeño, activa el hábito de invertir regularmente y escala a medida que crece tu conocimiento y tu capital.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:6,cat:'ahorro',label:'Ahorro Activo',cls:'tg-b',icon:'🛡️',bg:'#FDF6E3',
+   title:'Fondo de emergencia activo: cuánto necesitas y cómo construirlo',
+   summary:'El fondo de emergencia es el activo financiero más importante que puedes tener. Sin él, cualquier imprevisto se convierte en una crisis. Aprende a activarlo.',
+   rel:[2,3,4],
+   body:`${DISC}<span class="rdr-tag tg-b">Ahorro Activo</span>
+<h1>Fondo de emergencia activo: cuánto necesitas y cómo construirlo</h1>
+<p class="r-meta">Por Guillermo Leon Florez Gonzalez · Activo Finanzas Educativa · 7 min</p>
+<div class="rb">
+<p>El fondo de emergencia es el activo financiero de mayor prioridad para cualquier persona que quiera tener finanzas activamente saludables. Es la reserva que convierte los imprevistos de crisis financieras en problemas resolubles. Sin un fondo de emergencia activo, cualquier contratiempo puede destruir meses de progreso financiero.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>¿Qué activa un fondo de emergencia?</h2>
+<p>Un fondo de emergencia activo te da la capacidad de enfrentar imprevistos sin endeudarte: pérdida de empleo, enfermedad, reparaciones urgentes, emergencias familiares. Sin él, cada imprevisto genera deuda nueva que luego hay que pagar con intereses. Con él, los imprevistos son inconvenientes temporales, no crisis financieras.</p>
+<h2>¿Cuánto debe tener tu fondo de emergencia activo?</h2>
+<p>La meta estándar es entre 3 y 6 meses de gastos esenciales. Gastos esenciales significa lo mínimo que necesitas para vivir: vivienda, alimentación, transporte, servicios, medicamentos. No el total de lo que gastas: solo lo esencial.</p>
+<div class="tip"><p>💡 Para activar el fondo de emergencia más rápido, empieza con una meta parcial: primero activa 1 mes de gastos esenciales, luego 2, luego 3. Las metas parciales generan motivación activa y hacen el proceso menos abrumador.</p></div>
+<h2>Cómo activar la construcción del fondo de emergencia</h2>
+<p>El día que cobras, transfiere una cantidad fija a una cuenta separada etiquetada como "Emergencias". Esa cuenta no tiene tarjeta de débito si es posible, para reducir la tentación de usarla. Si puedes automatizar la transferencia, hazlo. La automatización activa el hábito sin depender de la fuerza de voluntad.</p>
+<h2>Qué activa el uso del fondo y qué no</h2>
+<p><strong>Activa el uso:</strong> pérdida de empleo, emergencia médica, reparación urgente del hogar o vehículo, emergencia familiar imprevista.</p>
+<p><strong>No activa el uso:</strong> vacaciones, ofertas irresistibles, gastos que podías prever, cubrir el mercado de fin de mes porque gastaste de más.</p>
+<h2>Conclusión</h2>
+<p>El fondo de emergencia es el activo financiero más importante que puedes construir ahora mismo. Actívalo con el monto que puedas, mantenlo separado y no lo toques para nada que no sea una emergencia real. Ese fondo activo es la base sobre la que se construye cualquier plan financiero sólido.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:7,cat:'presupuesto',label:'Presupuesto Activo',cls:'tg-c',icon:'📉',bg:'#F0FDF4',
+   title:'Cómo identificar y eliminar los gastos que drenan tu dinero activamente',
+   summary:'Hay gastos que salen de tu cuenta cada mes sin que los notes. Aprende a identificarlos activamente y a eliminar los que no aportan valor real a tu vida.',
+   rel:[3,2,1],
+   body:`${DISC}<span class="rdr-tag tg-c">Presupuesto Activo</span>
+<h1>Cómo identificar y eliminar los gastos que drenan tu dinero activamente</h1>
+<p class="r-meta">Por Guillermo Leon Florez Gonzalez · Activo Finanzas Educativa · 7 min</p>
+<div class="rb">
+<p>En la economía venezolana actual, donde cada ingreso cuenta, hay un enemigo silencioso de las finanzas personales: los gastos que ocurren sin que los notes activamente. Son pequeños, frecuentes y aparentemente insignificantes, pero sumados mes a mes representan cantidades significativas que podrían estar activas en tu fondo de ahorro.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>Activa la auditoría de tus gastos</h2>
+<p>El primer paso es hacer visible lo invisible. Descarga o revisa el estado de cuenta bancario de los últimos dos meses y lista cada movimiento. Agrúpalos por categoría. Muchas personas se sorprenden activamente al ver cuánto gastan en categorías que no consideraban importantes: delivery, entretenimiento digital, compras pequeñas frecuentes.</p>
+<h2>Los gastos hormiga: activos destructores del ahorro</h2>
+<p>Los gastos hormiga son pequeños desembolsos frecuentes que individualmente parecen insignificantes: un café aquí, una propina allá, una aplicación de streaming, una compra pequeña impulsiva. Por separado no parecen importantes. Activos de forma acumulada mes a mes, pueden representar el 10-15% del ingreso mensual.</p>
+<div class="tip"><p>💡 <strong>Activa el registro de gastos en tiempo real:</strong> durante una semana, anota cada gasto en el momento en que ocurre, por pequeño que sea. Ese ejercicio activo de consciencia financiera suele revelar patrones de gasto sorprendentes.</p></div>
+<h2>Suscripciones olvidadas: pasivos activos</h2>
+<p>Las suscripciones digitales son uno de los gastos más fáciles de olvidar activamente. Una plataforma de streaming que ya no usas, una app de productividad que dejaste de abrir, una membresía automática. Revisa activamente todos los pagos recurrentes y cancela los que no usas con regularidad.</p>
+<h2>Cómo decidir qué gastos eliminar</h2>
+<p>No se trata de eliminar todo placer. Se trata de activar la consciencia sobre el valor que cada gasto aporta a tu vida. Pregúntate: ¿este gasto mejora activamente mi calidad de vida o mi bienestar? Si la respuesta es no o dudosa, es candidato a ser eliminado o reducido.</p>
+<h2>Conclusión</h2>
+<p>Activar el control de gastos no requiere vivir con privaciones. Requiere ser consciente activamente de cada gasto y decidir de forma deliberada cuáles valen la pena. El dinero recuperado de los gastos que no aportan valor real puede activar tu ahorro de forma significativa sin cambiar tu calidad de vida.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:8,cat:'deudas',label:'Salida de Deudas',cls:'tg-d',icon:'💳',bg:'#FDF4FF',
+   title:'Cómo usar el crédito de forma activa e inteligente sin endeudarte',
+   summary:'El crédito no es el enemigo. Usado activamente con inteligencia, es una herramienta financiera poderosa. Aprende cuándo y cómo usarlo correctamente.',
+   rel:[4,3,5],
+   body:`${DISC}<span class="rdr-tag tg-d">Salida de Deudas</span>
+<h1>Cómo usar el crédito de forma activa e inteligente sin endeudarte</h1>
+<p class="r-meta">Por Guillermo Leon Florez Gonzalez · Activo Finanzas Educativa · 7 min</p>
+<div class="rb">
+<p>El crédito tiene mala reputación entre quienes han tenido experiencias negativas con deudas. Pero el problema no es el crédito en sí: es el uso pasivo e irreflexivo del crédito. Activado de forma inteligente y estratégica, el crédito puede ser una herramienta financiera valiosa que abre oportunidades que de otra forma no serían posibles.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>La diferencia entre deuda activa y deuda pasiva</h2>
+<p>La deuda activa es la que se usa para generar más valor del que cuesta: un préstamo para un equipamiento que aumenta la productividad del negocio, una inversión en educación que incrementa los ingresos. La deuda pasiva es la que se usa para consumo que no genera retorno: comprar con crédito lo que no puedes pagar en efectivo simplemente porque quieres tenerlo ahora.</p>
+<div class="tip"><p>💡 <strong>Principio del crédito activo inteligente:</strong> antes de usar crédito, pregúntate si lo que compras te generará más valor económico de lo que te costará el crédito. Si la respuesta es sí, puede ser deuda activa inteligente. Si la respuesta es no, es deuda pasiva que drena tu flujo de caja.</p></div>
+<h2>El historial crediticio como activo financiero</h2>
+<p>Tu historial crediticio es un activo financiero intangible que determina tu acceso futuro a crédito y las condiciones en que lo obtienes. Construir activamente un buen historial crediticio pagando siempre a tiempo y no excediendo tu capacidad de pago te abre puertas financieras que de otra forma permanecerían cerradas.</p>
+<h2>Cuándo el crédito es activamente conveniente</h2>
+<ul>
+<li>Para invertir en algo que generará retorno mayor al costo del crédito.</li>
+<li>Para cubrir una emergencia real cuando no tienes fondo de emergencia activo.</li>
+<li>Para consolidar deudas de alto interés en una de menor tasa.</li>
+</ul>
+<h2>Conclusión</h2>
+<p>El crédito usado activamente con criterio y disciplina es una herramienta, no un enemigo. La clave está en distinguir entre deuda que activa valor y deuda que lo destruye, y en nunca usar crédito más allá de lo que tu flujo de caja puede pagar cómodamente.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:9,cat:'inversion',label:'Inversión Activa',cls:'tg-e',icon:'💵',bg:'#FFF1F2',
+   title:'Dólares y finanzas activas: cómo proteger tu dinero de la inflación en Venezuela',
+   summary:'En Venezuela, proteger el valor del dinero es una necesidad financiera activa. Aprende las estrategias más comunes para preservar el poder adquisitivo.',
+   rel:[5,2,1],
+   body:`${DISC}<span class="rdr-tag tg-e">Inversión Activa</span>
+<h1>Dólares y finanzas activas: cómo proteger tu dinero de la inflación en Venezuela</h1>
+<p class="r-meta">Por Guillermo Leon Florez Gonzalez · Activo Finanzas Educativa · 8 min</p>
+<div class="rb">
+<p>En el contexto económico venezolano, una de las decisiones financieras activas más importantes es cómo proteger el valor del dinero frente a la inflación y la devaluación. Este artículo describe, con fines exclusivamente educativos, las estrategias que los venezolanos utilizan para preservar activamente su poder adquisitivo.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>Por qué la inflación hace necesaria la gestión activa del dinero</h2>
+<p>El dinero guardado sin gestión activa pierde valor con la inflación. En Venezuela, este fenómeno ha sido especialmente agudo, lo que hace que la gestión activa del dinero sea una necesidad y no un lujo. Dejar el dinero sin activar en una cuenta en bolívares puede significar perder poder adquisitivo significativo en pocas semanas.</p>
+<h2>La dolarización informal como estrategia de preservación activa</h2>
+<p>Muchos venezolanos mantienen activamente una parte de sus ahorros en divisas, principalmente dólares estadounidenses, como mecanismo de protección contra la inflación. Esta estrategia busca preservar el poder adquisitivo almacenando valor en una moneda más estable.</p>
+<div class="warn"><p>⚠️ <strong>Aviso educativo:</strong> Este artículo describe prácticas observadas en el contexto venezolano con fines informativos. No constituye asesoramiento financiero ni legal. Consulta con un asesor financiero certificado para decisiones específicas sobre tu situación.</p></div>
+<h2>La diversificación como principio activo de protección</h2>
+<p>No concentrar todos los ahorros en un solo instrumento o moneda es un principio activo de gestión del riesgo financiero. Distribuir activamente los ahorros entre diferentes formas de preservación de valor reduce la exposición a cualquier riesgo específico.</p>
+<h2>La inversión en conocimiento como activo anti-inflación</h2>
+<p>El conocimiento y las habilidades son activos que la inflación no puede depreciar. Invertir activamente en educación financiera, en habilidades laborales o en formación técnica genera retornos que preservan e incrementan el poder adquisitivo independientemente de las condiciones macroeconómicas.</p>
+<h2>Conclusión</h2>
+<p>Proteger activamente el valor del dinero en Venezuela requiere consciencia financiera, diversificación y adaptación constante al contexto económico. Las estrategias descritas son referencias educativas sobre prácticas comunes; cada situación personal requiere un análisis activo individualizado.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:10,cat:'activo',label:'Activo Diario',cls:'tg-a',icon:'🎯',bg:'#EBF1FB',
+   title:'10 hábitos financieros activos para transformar tu relación con el dinero',
+   summary:'Los hábitos son el motor de las finanzas activas. Estos 10 hábitos, practicados consistentemente, pueden transformar completamente tu situación financiera.',
+   rel:[1,2,3],
+   body:`${DISC}<span class="rdr-tag tg-a">Activo Diario</span>
+<h1>10 hábitos financieros activos para transformar tu relación con el dinero</h1>
+<p class="r-meta">Por Guillermo Leon Florez Gonzalez · Activo Finanzas Educativa · 9 min</p>
+<div class="rb">
+<p>Las finanzas activas no se construyen con decisiones heroicas esporádicas. Se construyen con hábitos pequeños y consistentes que, practicados día a día, producen transformaciones financieras significativas. Estos 10 hábitos son los pilares de una vida financiera activamente saludable.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>Hábito activo 1: Revisar los movimientos bancarios semanalmente</h2>
+<p>Cinco minutos una vez a la semana mirando tu cuenta bancaria activa tu consciencia sobre el dinero. Sabes exactamente cuánto tienes, qué entró, qué salió y si vas bien con el presupuesto del mes.</p>
+<h2>Hábito activo 2: Pájarte primero cada vez que cobras</h2>
+<p>El día que recibes tu ingreso, lo primero que haces es transferir tu ahorro programado. Antes de cualquier gasto. Ese hábito activo garantiza que el ahorro ocurra independientemente de lo que pase el resto del mes.</p>
+<h2>Hábito activo 3: Preguntarte si cada compra es una necesidad o un deseo</h2>
+<p>Antes de cualquier compra no programada, activar la pregunta: ¿lo necesito o solo lo quiero? No implica no comprar lo que deseas: implica hacerlo conscientemente y dentro del presupuesto asignado para deseos.</p>
+<h2>Hábito activo 4: Revisar y ajustar el presupuesto cada mes</h2>
+<p>El presupuesto activo no es estático. Cada mes tiene sus particularidades. Revisar el presupuesto al inicio y evaluarlo al final del mes mantiene el control financiero activo y permite ajustes basados en la realidad.</p>
+<div class="tip"><p>💡 Los hábitos financieros activos no requieren grandes sacrificios: requieren pequeñas acciones consistentes. Un hábito pequeño mantenido durante 12 meses produce más resultado que una decisión grande tomada una sola vez.</p></div>
+<h2>Hábito activo 5: No tomar decisiones financieras importantes impulsivamente</h2>
+<p>Toda compra o decisión financiera significativa merece una pausa activa de al menos 24 horas. Ese tiempo de reflexión activa elimina la mayoría de las compras impulsivas que generan arrepentimiento posterior.</p>
+<h2>Hábito activo 6: Comparar precios antes de comprar</h2>
+<p>Comprar en el primer lugar que encuentras el producto es un hábito pasivo costoso. Activar la comparación de precios en dos o tres opciones puede generar ahorros significativos con una inversión mínima de tiempo.</p>
+<h2>Hábito activo 7: Educar activamente sobre finanzas</h2>
+<p>Dedicar 20 minutos semanales a aprender sobre finanzas personales es una inversión con retorno garantizado. El conocimiento financiero activo genera mejores decisiones que se acumulan con el tiempo.</p>
+<h2>Hábito activo 8: Guardar todos los comprobantes de pago importantes</h2>
+<p>Los comprobantes de pago de alquiler, servicios, deudas y transacciones importantes son tu evidencia financiera. Guardarlos activamente en una carpeta digital protege ante disputas y facilita la declaración de impuestos.</p>
+<h2>Hábito activo 9: Tener metas financieras específicas y visibles</h2>
+<p>Una meta financiera vaga ("quiero ahorrar más") es pasiva. Una meta activa es específica, medible y tiene fecha: "activo 500 dólares en el fondo de emergencia para diciembre". La especificidad activa la motivación y la planificación.</p>
+<h2>Hábito activo 10: Celebrar los logros financieros sin destruirlos</h2>
+<p>Cuando alcanzas una meta financiera, activa una celebración que no borre el progreso. Gastar el fondo de emergencia que tardaste meses en construir para celebrar haberlo construido es contradictorio. Celebra de forma proporcional y dentro del presupuesto.</p>
+<h2>Conclusión</h2>
+<p>Estos 10 hábitos financieros activos no son una lista para implementar todos al mismo tiempo. Elige uno o dos, actívalos durante 30 días hasta que sean automáticos, y luego agrega el siguiente. Ese proceso gradual y activo construye una vida financiera sólida que el tiempo convierte en libertad económica real.</p>
+<div class="adslot"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`}
+];
+
+const PAGES = {
+  sobre: {
+    title: 'Sobre Nosotros',
+    content: `<div class="page-disc">📋 <strong>Declaración de independencia:</strong> Activo Finanzas Educativa es un blog editorial completamente independiente. No tenemos afiliación con ningún banco, entidad financiera ni organización. La palabra "activo" se usa en su sentido financiero educativo.</div>
+<h1>Sobre Activo Finanzas Educativa</h1>
+<h2>¿Qué es este blog?</h2>
+<p>Activo Finanzas Educativa es un blog editorial independiente dedicado a la educación financiera personal desde cero para venezolanos. Publicamos guías, artículos y análisis sobre cómo manejar el dinero de forma activa e inteligente: ahorro, presupuesto, salida de deudas e inversión básica.</p>
+<p>Este blog <strong>no es</strong> un banco, no presta servicios financieros, no capta inversiones y no tiene afiliación con ninguna entidad financiera ni empresarial. La palabra "activo" en el nombre del blog se usa en su sentido financiero educativo, haciendo referencia a los activos financieros personales y a la gestión activa del dinero.</p>
+<h2>¿Quién está detrás?</h2>
+<p>El blog es operado y editado por <strong>Guillermo Leon Florez Gonzalez</strong>, con el objetivo de contribuir a la educación financiera de la comunidad venezolana a través de contenido práctico, honesto y accesible.</p>
+<h2>¿Cómo elaboramos el contenido?</h2>
+<p>Los artículos se basan en principios generalmente aceptados de finanzas personales, información pública verificable y análisis del contexto económico venezolano. No publicamos contenido patrocinado sin indicarlo. La publicidad (Google AdSense) no influye en los criterios editoriales.</p>
+<h2>Contacto</h2>
+<p>📧 <a href="mailto:activofinanzaseducativa@gmail.com">activofinanzaseducativa@gmail.com</a></p>`
+  },
+  contacto: {
+    title: 'Contacto',
+    content: `<h1>Contacto</h1>
+<div class="page-disc">📋 Activo Finanzas Educativa es un blog educativo independiente. No somos una entidad financiera y no brindamos asesoría financiera personalizada.</div>
+<h2>¿Cómo contactarnos?</h2>
+<p>📧 <strong><a href="mailto:activofinanzaseducativa@gmail.com">activofinanzaseducativa@gmail.com</a></strong></p>
+<p>Respondemos en 24 a 48 horas hábiles.</p>
+<h2>Información del sitio</h2>
+<p><strong>Sitio web:</strong> activofinanzaseducativa.blog</p>
+<p><strong>Correo:</strong> activofinanzaseducativa@gmail.com</p>
+<p><strong>Titular:</strong> Guillermo Leon Florez Gonzalez</p>
+<p><strong>País:</strong> Venezuela</p>
+<h2>¿Qué podemos responder?</h2>
+<p><strong>Sí podemos:</strong> preguntas sobre el contenido del blog, sugerencias de temas y correcciones de información.</p>
+<p><strong>No podemos:</strong> asesoría financiera personalizada ni consultas sobre productos bancarios específicos.</p>`
+  },
+  editorial: {
+    title: 'Política Editorial',
+    content: `<h1>Política Editorial</h1>
+<h2>Criterios de publicación</h2>
+<p>Publicamos contenido original, verificable, útil para la educación financiera personal y relevante para el contexto venezolano. No publicamos contenido patrocinado sin indicarlo explícitamente.</p>
+<h2>Independencia editorial</h2>
+<p>La publicidad (Google AdSense) gestionada automáticamente por Google no influye en ningún aspecto del contenido editorial. Los criterios editoriales son completamente independientes de cualquier relación comercial.</p>
+<h2>Ausencia de afiliación</h2>
+<p>Activo Finanzas Educativa no tiene afiliación con ninguna entidad financiera, empresa ni organización. Cuando mencionamos conceptos financieros o instituciones en nuestros artículos, lo hacemos exclusivamente con fines educativos e informativos.</p>
+<h2>Correcciones</h2>
+<p>Si identificas un error, escríbenos a <a href="mailto:activofinanzaseducativa@gmail.com">activofinanzaseducativa@gmail.com</a>. Revisamos y corregimos los errores verificados a la brevedad.</p>`
+  },
+  privacidad: {
+    title: 'Política de Privacidad',
+    content: `<h1>Política de Privacidad</h1>
+<p><strong>Titular:</strong> Guillermo Leon Florez Gonzalez · <strong>Sitio:</strong> activofinanzaseducativa.blog · <strong>Correo:</strong> activofinanzaseducativa@gmail.com</p>
+<h2>¿Qué datos recopilamos?</h2>
+<p>Este sitio <strong>no solicita ni recopila datos personales</strong> mediante formularios. No pedimos nombre, correo, contraseñas, datos bancarios ni ningún otro dato personal de los visitantes.</p>
+<p>Recopilamos datos técnicos anónimos a través de cookies analíticas (Google Analytics) y publicitarias (Google AdSense).</p>
+<h2>Publicidad de Google AdSense</h2>
+<p>Utilizamos Google AdSense para mostrar anuncios. Google puede usar cookies para personalizar los anuncios. Puedes gestionar tus preferencias en <a href="https://www.google.com/settings/ads" target="_blank">google.com/settings/ads</a>.</p>
+<p>Última actualización: Junio 2025.</p>`
+  },
+  cookies: {
+    title: 'Política de Cookies',
+    content: `<h1>Política de Cookies</h1>
+<h2>Tipos de cookies</h2>
+<p><strong>Técnicas:</strong> necesarias para el funcionamiento del sitio.</p>
+<p><strong>Analíticas:</strong> Google Analytics para datos anónimos de uso del sitio.</p>
+<p><strong>Publicitarias:</strong> Google AdSense para anuncios relevantes. Puedes desactivarlas en <a href="https://www.google.com/settings/ads" target="_blank">google.com/settings/ads</a>.</p>
+<h2>Gestión</h2>
+<p>Puedes aceptar o rechazar las cookies no esenciales usando el banner al acceder al sitio.</p>`
+  },
+  legal: {
+    title: 'Aviso Legal',
+    content: `<h1>Aviso Legal</h1>
+<div class="page-disc">📋 <strong>Declaración de independencia:</strong> Activo Finanzas Educativa no tiene afiliación con ningún banco, entidad financiera ni organización. La palabra "activo" se usa en su sentido financiero educativo, no como referencia a ninguna marca o entidad específica.</div>
+<h2>Titularidad</h2>
+<p><strong>Titular:</strong> Guillermo Leon Florez Gonzalez<br>
+<strong>Blog:</strong> Activo Finanzas Educativa<br>
+<strong>Dominio:</strong> activofinanzaseducativa.blog<br>
+<strong>Correo:</strong> activofinanzaseducativa@gmail.com<br>
+<strong>País:</strong> Venezuela</p>
+<h2>Responsabilidad</h2>
+<p>El contenido de este blog tiene carácter exclusivamente informativo y educativo. No constituye asesoramiento financiero, legal ni de inversión. Para asesoramiento profesional, consulta con un especialista certificado.</p>
+<h2>Propiedad intelectual</h2>
+<p>El contenido publicado es propiedad de Guillermo Leon Florez Gonzalez. La reproducción total o parcial requiere autorización escrita del titular.</p>`
+  }
+};
+
+const CATS = ['all','activo','ahorro','presupuesto','deudas','inversion'];
+const LABELS = {all:'Todos',activo:'Activo Diario',ahorro:'Ahorro Activo',presupuesto:'Presupuesto Activo',deudas:'Salida de Deudas',inversion:'Inversión Activa'};
+
+const fr = document.getElementById('frow');
+CATS.forEach(c => {
+  const b = document.createElement('button');
+  b.className = 'fb'+(c==='all'?' on':'');
+  b.textContent = LABELS[c];
+  b.onclick = () => fcat(c);
+  fr.appendChild(b);
+});
+
+function renderGrid(list) {
+  document.getElementById('grid').innerHTML = list.map(a => `
+    <div class="art-card" onclick="openReader(${a.id})">
+      <div class="art-thumb" style="background:${a.bg}">${a.icon}</div>
+      <div class="art-body">
+        <span class="art-tag ${a.cls}">${a.label}</span>
+        <h3>${a.title}</h3>
+        <p>${a.summary}</p>
+        <span class="art-read">Leer artículo →</span>
+      </div>
+    </div>`).join('');
+}
+renderGrid(ARTS);
+
+function fcat(cat, scroll=true) {
+  document.querySelectorAll('.fb').forEach((b,i) => b.classList.toggle('on', CATS[i]===cat));
+  renderGrid(cat==='all' ? ARTS : ARTS.filter(a=>a.cat===cat));
+  if(scroll) document.getElementById('articulos')?.scrollIntoView({behavior:'smooth'});
+}
+
+function doSearch(q) {
+  if(!q.trim()){renderGrid(ARTS);return}
+  const lq=q.toLowerCase();
+  renderGrid(ARTS.filter(a=>a.title.toLowerCase().includes(lq)||a.summary.toLowerCase().includes(lq)||a.label.toLowerCase().includes(lq)));
+}
+
+function openReader(id) {
+  const a = ARTS.find(x=>x.id===id);
+  if(!a) return;
+  document.getElementById('rcrumb').textContent = a.label;
+  const rel = a.rel.map(rid=>ARTS.find(x=>x.id===rid)).filter(Boolean)
+    .map(r=>`<a class="rel-lnk" href="#" onclick="openReader(${r.id});return false;">→ ${r.title}</a>`).join('');
+  document.getElementById('rcontent').innerHTML = a.body+`<div class="rel-blk"><h4>También te puede interesar</h4><div class="rel-links">${rel}</div></div>`;
+  const rd = document.getElementById('reader');
+  rd.style.display='block'; rd.scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+
+function closeReader(){document.getElementById('reader').style.display='none';document.body.style.overflow='';}
+
+function showPage(key) {
+  const p = PAGES[key];
+  if(!p) return;
+  document.getElementById('page-title').textContent = p.title;
+  document.getElementById('page-content').innerHTML = p.content;
+  const pg = document.getElementById('page');
+  pg.style.display='block'; pg.scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+
+function closePage(){document.getElementById('page').style.display='none';document.body.style.overflow='';}
+function goHome(){closeReader();closePage();window.scrollTo({top:0,behavior:'smooth'});}
+function okCk(){localStorage.setItem('ck','y');document.getElementById('ck').style.display='none'}
+function noCk(){localStorage.setItem('ck','n');document.getElementById('ck').style.display='none'}
+if(localStorage.getItem('ck'))document.getElementById('ck').style.display='none';
+function togNav(){
+  const m=document.querySelector('.nav-links');
+  const show=m.style.display==='flex';
+  m.style.cssText=show?'':'display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--azul);padding:16px 24px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,0.2)';
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeReader();closePage();}
+});
+</script>
+</body>
+</html>
